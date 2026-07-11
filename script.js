@@ -23,6 +23,9 @@ const pageData = {
             <div class="hologram-scroll-area">
                 <div class="scroll-card">
                     <h3> Duelist: Gara </h3>
+                    <h4> CSUF Computer Science Student </h4>
+                    <h4> Baldwin Park, CA </h4>
+
                     <p> My name is Emmanuel De Guzman, I've been in computer science since high school starting within my tech class with HTML/CSS and JS being my first language </p>
                     <p> I am currently pursuing a degree in Computer Science at California State University, Fullerton, and have plan on getting a master's degree in the future. Though I plan to work in the field as well, possibly pursuing a career in software development </p>
                     <p> A lot of my ideas stem from my experiences and the problems I encounter in my daily life. I also really want to change the world and have a much more profound and positive impact using the technology that I have been graced with. This also means helping those with special needs and developing new and innovative tools to help them feel included. </p>
@@ -110,7 +113,32 @@ const pageData = {
             </div>
         `
     },
-    'projects-card': { loading: '<h2>System</h2><p>Initializing...</p>', actual: '<p>Projects coming soon...</p>' },
+    'projects-card': { loading: '<h2>System</h2><p>Initializing...</p>', 
+                       actual: `<div class="hologram-scroll-area">
+                                    <h3> Projects </h3>
+                                    <p> Here are some of my projects that I have worked on, including personal projects and school projects. </p>
+
+                                    <div class="scroll-card">
+                                        <h3> [ GPAA ] </h3>
+                                        <p> What if students in SPED had trouble with accessibility, such as they lack TTS, or they want a much more accommodating soundboard? </p>
+                                        <p> Because chromebooks are so prominent in today's schools and environment, my partner and I created a new solution. Introducing GPAA, an accommodation app for those in SPED. </p>
+                                        <p> Features: A TTS engine that pulls from browser/OS voices, a specialized soundboard for those with speech difficulties, and a simple UI for easy navigation. Also includes a white board and token board for any IEP using tokenboards or whiteboards. </p>
+                                        <p> Built for a CPSC course in CSUF </p>
+                                        <p> Technologies Used: HTML, CSS, JavaScript </p>
+                                        <a href="https://github.com/edeguzman05/Accommdations-App" target="_blank"> Code→ </a>
+                                    </div>
+
+                                    <div class="scroll-card">
+                                        <h3> [ Discord Bot ] </h3>
+                                    </div>
+
+                                   <div class="scroll-card">
+                                        <h3> [ Personal Website ] </h3>
+                                        <p> This website was built using HTML, CSS, and JavaScript. It is a personal website that showcases my projects, skills, and contact information. </p>
+                                        <p> Technologies Used: HTML, CSS, JavaScript </p>
+                                   </div>
+                                ` 
+                     },
     
     'contact-card': { loading: `<h2>System</h2><p>Initializing...</p>`, 
                       actual: `<div class="hologram-scroll-area">
@@ -121,15 +149,17 @@ const pageData = {
                                     </div>
 
                                     <div class="scroll-card">
+                                        <p> Phone: 626-806-9265 </p>
+                                    </div>
+
+                                    <div class="scroll-card">
                                         <h3> [ Resume ] </h3>
                                         <object data="personalSRC/Resume.pdf" type="application/pdf" width="100%" height="600px">
                                         <p>This browser does not support PDFs. Please <a href="Resume.pdf">download the file</a> to view it.</p>
                                         </object>
                                     </div>
 
-                                    <div class="scroll-card">
-                                        <p> Phone: 626-806-9265 </p< 
-                                    </div>
+
         `
     }
 };
