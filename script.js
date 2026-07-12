@@ -187,6 +187,7 @@ function summonCard(card) {
     if (pageData[card.id]) {
         hologram.classList.remove('hologram-hidden');
         hologramContent.innerHTML = pageData[card.id].actual;
+        hologramContent.scrollTop = 0;
         
         // Initialize observer for the new content
         const observer = new IntersectionObserver((entries) => {
