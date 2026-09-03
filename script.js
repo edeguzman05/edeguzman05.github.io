@@ -102,15 +102,6 @@ const pageData = {
 
                 </div>
             </div>
-
-            <div class="scroll-card">
-                    <a href="https://www.twitch.tv/ahegarara" target="_blank" class="social-link">
-                        <h3>[ Twitch ]</h3>
-                        <p>Follow me on Twitch!</p>
-                        <img class="hologram-image" src="src/Virus.png"
-                    </a>
-
-            </div>
         `
     },
     'projects-card': { loading: '<h2>System</h2><p>Initializing...</p>', 
