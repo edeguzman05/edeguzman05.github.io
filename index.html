@@ -1,150 +1,513 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gara's Duelist Home Page</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Emmanuel De Guzman's interactive developer portfolio.">
+
+    <title>Gara | Duelist Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
 </head>
 
 <body>
+
     <main class="field">
-        <div class="field-zones">
-            <!--Monster Zones-->
-            <div class="monster-zone" id="monster-zone-1"></div>
-            <div class="monster-zone" id="monster-zone-2"></div>
-            <div class="monster-zone" id="monster-zone-3"></div>
-            <div class="monster-zone" id="monster-zone-4"></div>
-            <div class="monster-zone" id="monster-zone-5"></div>
 
-            <!--Spell & Trap Zones-->
-            <div class="spell-trap-zone" id="opponent-spell-trap-zone-1"></div>
-            <div class="spell-trap-zone" id="opponent-spell-trap-zone-2"></div>
-            <div class="spell-trap-zone" id="opponent-spell-trap-zone-3"></div>
-            <div class="spell-trap-zone" id="opponent-spell-trap-zone-4"></div>
-            <div class="spell-trap-zone" id="opponent-spell-trap-zone-5"></div>
+        <!-- Navigation -->
+
+        <header class="top">
+
+            <a class="brand" href="./">
+                GARA
+                <span>/ DUELIST PORTFOLIO</span>
+            </a>
+
+            <nav class="navigation">
+
+                <button data-open="about">About</button>
+                <button data-open="projects">Projects</button>
+                <button data-open="skills">Skills</button>
+                <button data-open="socials">Socials</button>
+                <button data-open="contact">Contact</button>
+
+            </nav>
+
+        </header>
 
 
-        </div>
-        
-        <div id="hologram-display" class="hologram-hidden">
-            <div class="hologram-content">
+        <!-- Introduction -->
 
-            <div class="loading-bar-container">
-                <div class="loading-bar-fill"></div>
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    ● SYSTEM ONLINE / PLAYER 01
+                </p>
+
+                <h1>
+                    Emmanuel<br>
+                    De Guzman<span>.</span>
+                </h1>
+
+                <p class="subtitle">
+                    Computer Science · Software Development
+                </p>
+
+                <p class="intro">
+                    Building thoughtful software, exploring new
+                    technologies, and making technology more accessible.
+                </p>
+
+                <button class="primary" data-open="projects">
+                    Explore Projects ↗
+                </button>
+
             </div>
 
-            <div class="hologram-scroll-area">
-                <div class="scroll-card">
+
+            <!-- Duelist Profile -->
+
+            <aside class="status">
+
+                <span>DUELIST PROFILE</span>
+
+                <strong>GARA</strong>
+
+                <p>CLASS / DEVELOPER</p>
+
+                <p>FIELD / COMPUTER SCIENCE</p>
+
+                <div class="life-points">
+
+                    <span>LP</span>
+
+                    <strong id="life-points">8000</strong>
 
                 </div>
 
-                <div class="scroll-card">
-                    
-                </div>
+                <div class="meter"></div>
 
-                <div class="scroll-card">
-                    
-                </div>
+                <small>DECK READY / EXTRA DECK 08</small>
+
+            </aside>
+
+        </section>
+
+
+        <!-- Duel Field -->
+
+        <section class="arena">
+
+            <div class="arena-heading">
+
+                <span>DUEL FIELD / ONLINE</span>
+
+                <span id="duel-status" aria-live="polite">
+                    Awaiting card selection
+                </span>
 
             </div>
 
-            </div>
-            <button id="return-button">End Turn</button>
-        </div>
+            <div class="board-perspective">
 
+                <div class="duel-board">
 
-        <nav class="hand">
-            <div class="card" id="about-card">
-                <div class="card-inner">
-                    <div class="card-back"></div>
-                    <a class="card-front"> 
-                        <div class="ygo-header">
-                            <h2 class="card-title">About</h2>
-                            <div class="card-attribute light-attr"></div> </div>
-                        
-                            <div class="ygo-level-row">⭐⭐⭐⭐⭐⭐</div>
-                        <div class="ygo-art-box">
-                        </div>
-            
-                        <div class="ygo-description-box">
-                            <p class="ygo-type">[ Cyberse / Normal ]</p>
-                            <p class="ygo-effect">A highly motivated developer. Will often tries his best to get things done. Often works well when given clear goals. </p>
-                            <span class="ygo-stats">ATK/2500 DEF/2000</span>
-                        </div>
-                        </a>
-                        </div>
+                    <!-- Extra Monster Zones -->
+
+                    <div class="zone extra-monster"
+                         id="extra-monster-zone-1">
+
+                        <span>EXTRA MONSTER 01</span>
+
                     </div>
-                </div>
-            </div>
-        <!--This is the Projects card for the Projects Section-->
-            <div class="card" id="projects-card">
-                <div class="card-inner">
-                    <div class="card-back"></div>
-                    <a class="card-front"> 
-                        <div class="ygo-header">
-                            <h2 class="card-title">Projects</h2>
-                            <div class="card-attribute spell-attr"></div> 
-                            </div>
-                        <div class="ygo-level-row"></div>
-                        <div class="ygo-art-box"> 
-                        </div>
-                        <div class="ygo-description-box">
-                            <p class="ygo-type">[ Spell Card ]</p>
-                            <p class="ygo-effect">Select 1 target repository from the Github Profile. Fork it, then destroy 1 card your opponent controls. </p>
-                        </div>
-                        
-                        </a>
+
+                    <div class="zone extra-monster"
+                         id="extra-monster-zone-2">
+
+                        <span>EXTRA MONSTER 02</span>
+
                     </div>
-                </div>
-            </div>
-        <!--This is the Socials card for the Socials Section-->
-            <div class="card" id="socials-card">
-                    <div class="card-inner">
-                    <div class="card-back"></div>
-                    <a class="card-front">  
-                        <div class="ygo-header">
-                            <h2 class="card-title">Socials</h2>
-                            <div class="card-attribute dark-attr"></div> 
-                            </div>
-                        <div class="ygo-level-row">⭐⭐⭐⭐</div>
-                        <div class="ygo-art-box"> 
-                        </div>
-                        <div class="ygo-description-box">
-                            <p class="ygo-type">[ Machine / Effect ]</p>
-                            <p class="ygo-effect">When this card is summoned: You can special summon any number of cards that includes this monster's name, then immediately after, fusion summon one "Developer" monster. </p>
-                            <span class="ygo-stats">ATK/1900 DEF/0</span>
-                        </div>
-                        
-                        </a>
+
+
+                    <!-- Field Spell Zone -->
+
+                    <button class="zone utility-zone field-spell"
+                            data-open="experience">
+
+                        <span class="zone-symbol">◇</span>
+
+                        <span>FIELD SPELL</span>
+
+                    </button>
+
+
+                    <!-- Monster Zones -->
+
+                    <div class="zone monster-zone"
+                         id="monster-zone-1">
+
+                        <span>MONSTER 01</span>
+
                     </div>
-                </div>
-            </div>
-        </div>
-        <!--This is the Contact card for the Contact Section-->
-            <div class="card" id="contact-card">
-                <div class="card-inner">
-                    <div class="card-back"></div>
-                    <a class="card-front">  
-                        <div class="ygo-header">
-                            <h2 class="card-title">Contact</h2>
-                            <div class="card-attribute trap-attr"></div> 
-                            </div>
-                        <div class="ygo-level-row"></div>
-                        <div class="ygo-art-box"> 
-                        </div>
-                        <div class="ygo-description-box">
-                            <p class="ygo-type">[ Trap Card ]</p>
-                            <p class="ygo-effect">You can activate this card from your hand without setting it. Special summon 1 "Developer" fusion monster from your extra deck, by sending cards from your hand or field to the GY. </p>
-                        </div>
-                        
-                        </a>
+
+                    <div class="zone monster-zone"
+                         id="monster-zone-2">
+
+                        <span>MONSTER 02</span>
+
                     </div>
+
+                    <div class="zone monster-zone"
+                         id="monster-zone-3">
+
+                        <span>MONSTER 03</span>
+
+                    </div>
+
+                    <div class="zone monster-zone"
+                         id="monster-zone-4">
+
+                        <span>MONSTER 04</span>
+
+                    </div>
+
+                    <div class="zone monster-zone"
+                         id="monster-zone-5">
+
+                        <span>MONSTER 05</span>
+
+                    </div>
+
+
+                    <!-- Graveyard -->
+
+                    <button class="zone utility-zone graveyard"
+                            data-open="graveyard">
+
+                        <span class="zone-symbol">†</span>
+
+                        <span>GRAVEYARD</span>
+
+                    </button>
+
+
+                    <!-- Extra Deck -->
+
+                    <button class="zone utility-zone extra-deck"
+                            data-open="skills">
+
+                        <span class="zone-symbol">✦</span>
+
+                        <span>EXTRA DECK / 08</span>
+
+                    </button>
+
+
+                    <!-- Spell and Trap Zones -->
+
+                    <div class="zone spell-trap-zone"
+                         id="spell-trap-zone-1">
+
+                        <span>SPELL / TRAP 01</span>
+
+                    </div>
+
+                    <div class="zone spell-trap-zone"
+                         id="spell-trap-zone-2">
+
+                        <span>SPELL / TRAP 02</span>
+
+                    </div>
+
+                    <div class="zone spell-trap-zone"
+                         id="spell-trap-zone-3">
+
+                        <span>SPELL / TRAP 03</span>
+
+                    </div>
+
+                    <div class="zone spell-trap-zone"
+                         id="spell-trap-zone-4">
+
+                        <span>SPELL / TRAP 04</span>
+
+                    </div>
+
+                    <div class="zone spell-trap-zone"
+                         id="spell-trap-zone-5">
+
+                        <span>SPELL / TRAP 05</span>
+
+                    </div>
+
+
+                    <!-- Main Deck -->
+
+                    <button class="zone utility-zone main-deck"
+                            data-open="projects">
+
+                        <span class="zone-symbol">▤</span>
+
+                        <span>MAIN DECK / 06</span>
+
+                    </button>
+
                 </div>
+
             </div>
+
+
+            <!-- Phase Indicator -->
+
+            <div class="phases">
+
+                <span class="phase" data-phase="DP">DP</span>
+
+                <span class="phase" data-phase="SP">SP</span>
+
+                <span class="phase active" data-phase="MP1">MP1</span>
+
+                <span class="phase" data-phase="BP">BP</span>
+
+                <span class="phase" data-phase="MP2">MP2</span>
+
+                <span class="phase" data-phase="EP">EP</span>
+
             </div>
-        </nav>
-    </main> 
-    <script src="script.js"></script>
+
+        </section>
+
+
+        <!-- Player Hand -->
+
+        <section class="deck">
+
+            <div class="deck-label">
+
+                <span>YOUR HAND / 04</span>
+
+                <span>Select a card to reveal its data.</span>
+
+            </div>
+
+            <nav class="hand" aria-label="Portfolio cards">
+
+
+                <!-- About Card -->
+
+                <button class="card normal"
+                        id="about-card"
+                        data-section="about">
+
+                    <span class="card-heading">
+
+                        About
+
+                        <span class="attribute light">光</span>
+
+                    </span>
+
+                    <span class="stars">★★★★★★</span>
+
+                    <span class="art"
+                          style="--art: url('personalSRC/me.jpg')">
+                    </span>
+
+                    <span class="description">
+
+                        <strong>[ Cyberse / Normal ]</strong>
+
+                        <span>
+                            Meet the developer behind the deck.
+                            Driven by curiosity and problem solving.
+                        </span>
+
+                    </span>
+
+                    <span class="card-stats">
+                        ATK/2500 DEF/2000
+                    </span>
+
+                    <span class="card-footer">SUMMON ↗</span>
+
+                </button>
+
+
+                <!-- Projects Card -->
+
+                <button class="card spell"
+                        id="projects-card"
+                        data-section="projects">
+
+                    <span class="card-heading">
+
+                        Projects
+
+                        <span class="attribute spell-attribute">魔</span>
+
+                    </span>
+
+                    <span class="stars">◆ SPELL CARD</span>
+
+                    <span class="art"
+                          style="--art: url('src/projects.png')">
+                    </span>
+
+                    <span class="description">
+
+                        <strong>[ Spell Card ]</strong>
+
+                        <span>
+                            Explore applications, research,
+                            experiments, and software repositories.
+                        </span>
+
+                    </span>
+
+                    <span class="card-footer">ACTIVATE ↗</span>
+
+                </button>
+
+
+                <!-- Socials Card -->
+
+                <button class="card effect"
+                        id="socials-card"
+                        data-section="socials">
+
+                    <span class="card-heading">
+
+                        Socials
+
+                        <span class="attribute dark">闇</span>
+
+                    </span>
+
+                    <span class="stars">★★★★</span>
+
+                    <span class="art"
+                          style="--art: url('src/socials.gif')">
+                    </span>
+
+                    <span class="description">
+
+                        <strong>[ Machine / Effect ]</strong>
+
+                        <span>
+                            Establish connections across the
+                            developer network.
+                        </span>
+
+                    </span>
+
+                    <span class="card-stats">
+                        ATK/1900 DEF/0
+                    </span>
+
+                    <span class="card-footer">SUMMON ↗</span>
+
+                </button>
+
+
+                <!-- Contact Card -->
+
+                <button class="card trap"
+                        id="contact-card"
+                        data-section="contact">
+
+                    <span class="card-heading">
+
+                        Contact
+
+                        <span class="attribute trap-attribute">罠</span>
+
+                    </span>
+
+                    <span class="stars">◆ TRAP CARD</span>
+
+                    <span class="art"
+                          style="--art: url('src/Contacts.gif')">
+                    </span>
+
+                    <span class="description">
+
+                        <strong>[ Trap Card ]</strong>
+
+                        <span>
+                            Activate a direct communication
+                            channel with the developer.
+                        </span>
+
+                    </span>
+
+                    <span class="card-footer">ACTIVATE ↗</span>
+
+                </button>
+
+            </nav>
+
+        </section>
+
+
+        <!-- Footer -->
+
+        <footer>
+
+            <span>GARA / DUELIST PORTFOLIO V2.3</span>
+
+            <span>BUILT WITH HTML · CSS · JS</span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- Hologram Display -->
+
+    <dialog id="hologram-display"
+            aria-labelledby="panel-title">
+
+        <header class="panel-header">
+
+            <div>
+
+                <p class="eyebrow" id="panel-status">
+                    CARD ACTIVATED
+                </p>
+
+                <h2 id="panel-title"></h2>
+
+            </div>
+
+            <div class="panel-actions">
+
+                <button id="back-button" hidden>
+                    ← Back
+                </button>
+
+                <button id="return-button">
+                    End Turn ×
+                </button>
+
+            </div>
+
+        </header>
+
+        <div class="loading-bar"></div>
+
+        <div class="hologram-content"></div>
+
+    </dialog>
+
 </body>
+
 </html>

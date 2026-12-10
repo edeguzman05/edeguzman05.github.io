@@ -1,672 +1,1527 @@
-@import url('https://googleapis.com/css2?family=Orbitron&display=swap');
+/* =========================================
+   FONTS AND VARIABLES
+========================================= */
 
-body {
-    overflow: hidden;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+:root {
+    color-scheme: dark;
+
+    --bg: #080b13;
+    --ink: #edf5f7;
+    --muted: #9bafb9;
+    --teal: #62e5d2;
+    --line: #23434b;
+
+    --heading-font: 'Orbitron', sans-serif;
+    --body-font: system-ui, sans-serif;
+
+    --card-width: clamp(130px, 13vw, 180px);
 }
 
+
+/* =========================================
+   GLOBAL STYLING
+========================================= */
+
 * {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     margin: 0;
-    padding: 0;
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 60%,
+            #10282d,
+            transparent 65%
+        ),
+        var(--bg);
+
+    color: var(--ink);
+
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
+}
+
+a {
+    color: var(--teal);
+}
+
+a:hover {
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.field {
+    max-width: 1440px;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    margin: auto;
+
+    padding: clamp(16px, 3vw, 40px);
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: var(--heading-font);
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    text-decoration: none;
+
+    color: var(--teal);
+}
+
+.brand span {
+    color: var(--muted);
+
+    font-family: monospace;
+    font-size: 11px;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.navigation button,
+.panel-actions button {
+    padding: 7px 12px;
+
+    background: #11232b;
+
+    border: 1px solid var(--line);
+    border-radius: 4px;
+
+    color: var(--ink);
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.navigation button:hover,
+.panel-actions button:hover {
+    background: #193940;
+
+    border-color: var(--teal);
+
+    box-shadow: 0 0 12px #62e5d244;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    display: grid;
+
+    grid-template-columns: 1fr 240px;
+
+    align-items: center;
+
+    gap: 24px;
+}
+
+.eyebrow {
+    margin: 0 0 8px;
+
+    color: var(--teal);
+
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    margin: 0;
+
+    font-size: clamp(36px, 5vw, 72px);
+
+    line-height: 0.98;
+
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    color: var(--teal);
+}
+
+.subtitle {
+    margin: 12px 0 4px;
+
+    font-weight: 650;
+}
+
+.intro {
+    max-width: 600px;
+
+    margin: 0 0 14px;
+
+    color: var(--muted);
+}
+
+.primary {
+    padding: 10px 16px;
+
+    background: var(--teal);
+
+    border: none;
+    border-radius: 4px;
+
+    color: #092320;
+
+    font-weight: 750;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 20px #62e5d266;
+}
+
+
+/* =========================================
+   DUELIST PROFILE
+========================================= */
+
+.status {
+    padding: 18px;
+
+    background: #0b171f;
+
+    border: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-family: monospace;
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.status > strong {
+    display: block;
+
+    margin: 4px 0 10px;
+
+    color: var(--ink);
+
+    font-family: var(--heading-font);
+    font-size: 32px;
+}
+
+.status p {
+    margin: 6px 0;
+}
+
+.life-points {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: 12px;
+
+    color: var(--teal);
+}
+
+.life-points strong {
+    font-family: var(--heading-font);
+    font-size: 25px;
+}
+
+.meter {
+    height: 5px;
+
+    margin: 8px 0 12px;
+
+    background: var(--teal);
+
+    box-shadow: 0 0 12px #62e5d266;
+}
+
+
+/* =========================================
+   DUEL ARENA
+========================================= */
+
+.arena {
+    width: 100%;
+}
+
+.arena-heading {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 8px;
+
+    color: var(--muted);
+
+    font-family: monospace;
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+.arena-heading span:first-child {
+    color: var(--teal);
+}
+
+.board-perspective {
+    perspective: 1000px;
+
+    padding: 5px 12px;
+}
+
+.duel-board {
+    width: min(100%, 950px);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    grid-template-rows:
+        clamp(30px, 5vh, 48px)
+        repeat(2, clamp(48px, 8vh, 82px));
+
+    gap: 7px;
+
+    transform: rotateX(24deg);
+
+    transform-origin: center;
+}
+
+
+/* =========================================
+   FIELD ZONES
+========================================= */
+
+.zone {
+    position: relative;
+
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 4px;
+
+    background: #0b1a22;
+
+    border: 1px solid #367a7c;
+    border-radius: 4px;
+
+    box-shadow:
+        inset 0 0 15px #1b535544,
+        0 0 8px #1b535533;
+
+    color: #8ab7b8;
+
+    font-family: monospace;
+    font-size: clamp(7px, 0.75vw, 10px);
+
+    text-align: center;
+
+    transition:
+        background 0.3s,
+        box-shadow 0.3s,
+        border-color 0.3s;
+}
+
+.zone.occupied {
+    border-color: var(--summon-color, var(--teal));
+
+    background: #204449;
+
+    box-shadow:
+        0 0 20px var(--summon-color, var(--teal)),
+        inset 0 0 18px #ffffff22;
+}
+
+.zone.occupied::after {
+    content: attr(data-card);
+
+    color: white;
+
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.zone.occupied > span {
+    opacity: 0.5;
+}
+
+
+/* =========================================
+   EXTRA MONSTER ZONES
+========================================= */
+
+#extra-monster-zone-1 {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+#extra-monster-zone-2 {
+    grid-column: 5;
+    grid-row: 1;
+}
+
+.extra-monster {
+    border-color: #637bc0;
+
+    background: #101a30;
+}
+
+
+/* =========================================
+   UTILITY ZONES
+========================================= */
+
+.utility-zone {
+    color: var(--ink);
+
+    font-weight: bold;
+}
+
+.utility-zone:hover {
+    transform: translateY(-2px);
+
+    border-color: var(--teal);
+
+    box-shadow: 0 0 18px #62e5d266;
+}
+
+.zone-symbol {
+    font-size: 18px;
+
+    line-height: 1;
+}
+
+.field-spell {
+    grid-column: 1;
+    grid-row: 2;
+
+    background: #10302b;
+
+    border-color: #4d9d85;
+}
+
+.graveyard {
+    grid-column: 7;
+    grid-row: 2;
+
+    background: #241b30;
+
+    border-color: #8c70a8;
+}
+
+.extra-deck {
+    grid-column: 1;
+    grid-row: 3;
+
+    background: #221c3b;
+
+    border-color: #9b7de2;
+}
+
+.main-deck {
+    grid-column: 7;
+    grid-row: 3;
+
+    background: #33291b;
+
+    border-color: #b7965e;
+}
+
+
+/* =========================================
+   MONSTER ZONE POSITIONS
+========================================= */
+
+#monster-zone-1 {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#monster-zone-2 {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+#monster-zone-3 {
+    grid-column: 4;
+    grid-row: 2;
+}
+
+#monster-zone-4 {
+    grid-column: 5;
+    grid-row: 2;
+}
+
+#monster-zone-5 {
+    grid-column: 6;
+    grid-row: 2;
+}
+
+
+/* =========================================
+   SPELL AND TRAP ZONE POSITIONS
+========================================= */
+
+#spell-trap-zone-1 {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+#spell-trap-zone-2 {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+#spell-trap-zone-3 {
+    grid-column: 4;
+    grid-row: 3;
+}
+
+#spell-trap-zone-4 {
+    grid-column: 5;
+    grid-row: 3;
+}
+
+#spell-trap-zone-5 {
+    grid-column: 6;
+    grid-row: 3;
+}
+
+
+/* =========================================
+   DUEL PHASES
+========================================= */
+
+.phases {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    margin-top: 12px;
+}
+
+.phase {
+    min-width: 38px;
+
+    padding: 4px 8px;
+
+    border: 1px solid var(--line);
+    border-radius: 3px;
+
+    color: var(--muted);
+
+    font-family: monospace;
+    font-size: 10px;
+
+    text-align: center;
+}
+
+.phase.active {
+    background: #193940;
+
+    border-color: var(--teal);
+
+    color: var(--teal);
+
+    box-shadow: 0 0 8px #62e5d244;
+}
+
+
+/* =========================================
+   PLAYER HAND
+========================================= */
+
+.deck {
+    margin-top: auto;
+}
+
+.deck-label {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+
+    color: var(--muted);
+
+    font-family: monospace;
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+.deck-label span:first-child {
+    color: var(--teal);
 }
 
 .hand {
     display: flex;
-    justify-content: center; /* This centers the remaining cards */
-    align-items: flex-end;
-    gap: 10px;               /* Ensure this is a positive number, not negative */
-    height: 400px;
-    width: 100%;             /* Allow it to fill the width */
-    transition: all 0.5s ease; /* Smoothly adjust when a card leaves */
+
+    justify-content: center;
+    align-items: stretch;
+
+    gap: clamp(10px, 2vw, 24px);
+
+    padding: 8px 0;
 }
 
-.field {
-    width: 100vw;
-    height: 100vh;
-    background-color: #06030C;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    overflow: hidden;
 
-    perspective: 1200px;
-}
+/* =========================================
+   CARD BASE
+========================================= */
 
 .card {
-    width: 190px;
-    height: 284px;
-    border: 2px solid black;
-    border-radius: 2px;
     position: relative;
 
-    transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.6);
+    width: var(--card-width);
 
-    transform-style: preserve-3d;
-    transform-origin: bottom center;
+    min-width: 0;
 
-    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 7px;
+
+    border: 2px solid #d4b37a;
+    border-radius: 5px;
+
+    background: #d9b66e;
+
+    color: #161616;
+
+    text-align: left;
+
+    box-shadow: 0 8px 18px #0009;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s,
+        opacity 0.25s;
 }
 
 .card:hover {
-    transform: translateY(-50px) rotate(0deg) scale(1.15) !important;
-    z-index: 100 !important;
-    box-shadow: 0 25px 35px rgba(0, 0, 0, 0.7);
+    transform: translateY(-8px);
+
+    box-shadow: 0 0 25px #62e5d288;
 }
 
-.card:hover .card-inner{
-    transform: rotateY(180deg);
-}
+.card.selected {
+    opacity: 0.35;
 
-.card-inner {
-    width: 100%;
-    height: 100%;
-    transition: transform 0.6s;
-    transform-style: preserve-3d;
-    transform-origin: center bottom;
-    transform: rotateY(0deg);
+    transform: scale(0.96);
 }
 
 
+/* =========================================
+   CARD TYPES
+========================================= */
 
-.card-front {
-    display: flex;
-    flex-direction: column;
-    padding: 6px;
-    box-sizing: border-box;
-    backface-visibility: hidden;
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    transform: rotateY(180deg); /* Starts rotated away so it's hidden by default */
-    text-decoration: none;
-    transform: rotateY(180deg);
+.normal {
+    background: #d9b66e;
+
+    border-color: #e7cb91;
 }
 
-.ygo-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid rgba(0,0,0,0.5);
-    padding: 2px 4px;
-    margin-bottom: 4px;
-    text-decoration: none;
+.effect {
+    background: #d79560;
+
+    border-color: #efbc8e;
 }
 
-.card-title {
-    font-size: 0.8rem; /* Scaled down to fit the 150px width */
-    margin: 0;
-    text-align: left;
+.spell {
+    background: #4db9aa;
+
+    border-color: #92dfce;
 }
 
-.card-attribute {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    box-sizing: border-box;
+.trap {
+    background: #c47ba9;
 
-    border: 1.5px solid #4a3c2B;
-    box-shadow: inset 0 0 3px rgba(0,0,0,0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
-
-    flex-shrink: 0;
-    margin-left: 6px;
-    text-decoration: none;
+    border-color: #e8a8d1;
 }
 
-.ygo-art-box {
-    flex-grow: 1;
-    border: 1px solid #555;
-    background-color: #dcdcdc;
-    margin-bottom: 2px;
+.fusion {
+    background: #9a78c9;
 
-    background-size: cover;       /* Stretches/scales image to fill the box cleanly */
-    background-position: center;   /* Keeps the focus centered */
-    background-repeat: no-repeat;  /* Prevents tiling patterns */
+    border-color: #c8b0f0;
 }
 
-.ygo-level-row {
-    height: 14px; /* Exactly 12-14px high */
-    display: flex;
-    justify-content: flex-end; /* Monsters right-align their levels */
-    align-items: center;
-    padding: 0 6px;
-    margin-bottom: 3px;
-    font-size: 0.55rem; /* Perfect size for star emojis or symbols */
+.synchro {
+    background: #e0e5e8;
+
+    border-color: #ffffff;
 }
 
-.ygo-description-box {
-    height: auto; /* Fixed height for the text area */
-    border: 1px solid black;
-    background-color: rgba(255, 255, 255, 0.85);
-    padding: 2px 4px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    text-decoration: none;
-    box-sizing: border-box;
-}
+.xyz {
+    background: #272b35;
 
-.ygo-type {
-    font-weight: bold;
-    font-size: 0.52rem;
-    margin-bottom: 1px;
-    text-decoration: none;
-}
+    border-color: #7d8397;
 
-.ygo-effect {
-    font-size: 0.44rem;
-    line-height: 1.1;
-    text-decoration: none;
-    word-break: break-word;
-}
-
-.ygo-stats{
-    font-family: 'Orbitron', sans-serif;
-    font-size: 0.52rem;
-    font-weight: 700;
-    color: #000000;
-    letter-spacing: 0px;
-    display: block;
-    text-align: right;
-    margin-top: auto;
-    width: 100%;
-
-    border-top: 1px solid rgba(0, 0, 0, 0.6); 
-    padding-top: 2px;
-}
-
-.card-back {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    backface-visibility: hidden;
-    position: absolute;
-    background-image: url('src/Backside.jpg');
-    background-size: cover;
-    background-position: center;
-    width: 100%;
-    height: 100%;
-    transform: rotateY(0deg);
-}
-
-/* Painting the colors directly to the front face */
-#about-card .card-front {
-    background-color: #FFF677;
-    font-size: 1.3rem;
-}
-
-#projects-card .card-front {
-    background-color: #1D948B;
-    font-size: 1.3rem;
-}
-
-#contact-card .card-front {
-    background-color: #B33D8A;
-    font-size: 1.3rem;
-}
-
-#socials-card .card-front {
-    background-color: #FF9E53;
-    font-size: 1.3rem;
-}
-
-.life-points {
     color: white;
 }
 
-.label {
-    color: white;
-    font-size: 2.5rem;
-}
+.link {
+    background: #477bb8;
 
-.counter {
-    color: red;
-    font-size: 2.5rem;
-}
-
-.card-front h2{
-    font-family: 'Orbitron', sans-serif;
-    margin: 0;
-    text-transform : uppercase;
-    letter-spacing: -0.5px;
-    font-size: 1.3rem;
-
-/* 1. Lighten the font weight */
-    font-weight: 500; 
-
-    /* 2. Soften the outline from harsh black to a translucent dark gray */
-    text-shadow: 
-    -0.5px -0.5px 0 rgba(0, 0, 0, 0.6),  
-     0.5px -0.5px 0 rgba(0, 0, 0, 0.6),
-    -0.5px  0.5px 0 rgba(0, 0, 0, 0.6),
-     0.5px  0.5px 0 rgba(0, 0, 0, 0.6), 
-     1px  1px 3px rgba(0, 0, 0, 0.4); /* Subtle drop depth shadow */
-}
-
-#about-card {
-    transform: rotate(-5deg) translateY(6px);
-    z-index: 1;
-    order: 1;
-}
-#projects-card {
-    transform: rotate(-2deg) translateY(-6px);
-    z-index: 2;
-    order: 2;
-}
-
-#socials-card {
-    transform: rotate(2deg) translateY(-6px);
-    z-index: 3;
-    order: 3;
-}
-#contact-card {
-    transform: rotate(5deg) translateY(6px);
-    z-index: 4;
-    order: 4;
-}
-
-/* About Card: Authentic LIGHT Attribute (Gold/White radiant glow) */
-.light-attr {
-    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fff677 40%, #d4af37 100%);
-}
-
-/* Projects Card: Authentic SPELL Attribute (Classic teal/emerald radiant glow) */
-.spell-attr {
-    background: radial-gradient(circle at 35% 35%, #e0fcf4 0%, #1d948b 50%, #0a4d48 100%);
-}
-
-/* Socials Card: Authentic DARK Attribute (Deep purple/void radiant glow) */
-.dark-attr {
-    background: radial-gradient(circle at 35% 35%, #f1e4ff 0%, #8a4fff 50%, #3a1663 100%);
-}
-
-/* Contact Card: Authentic TRAP Attribute (Vibrant magenta/burgundy radiant glow) */
-.trap-attr {
-    background: radial-gradient(circle at 35% 35%, #ffe6f2 0%, #ff3b93 50%, #800e41 100%);
-}
-
-/* Strip default hyperlink behavior from the card faces */
-a.card-front {
-    text-decoration: none; /* Removes the annoying underline */
-    color: inherit;        /* Prevents the text from turning blue */
-}
-
-/* Optional: Ensures the mouse pointer looks right on hover */
-a.card-front:link, 
-a.card-front:visited, 
-a.card-front:hover, 
-a.card-front:active {
-    color: initial; /* Keeps your specific text colors intact */
-    text-decoration: none;
-}
-
-#about-card .ygo-art-box {
-    background-image: url('personalSRC/me.jpg');
-}
-
-#projects-card .ygo-art-box {
-    background-image: url('src/projects.png');
+    border-color: #88c7ff;
 }
 
 
-#socials-card .ygo-art-box {
-    background-image: url('src/socials.gif');
-}
+/* =========================================
+   CARD FOIL EFFECT
+========================================= */
 
-#contact-card .ygo-art-box {
-    background-image: url('src/Contacts.gif');
-}
+.card::after {
+    content: '';
 
-/* Update your existing field-zones container */
-.field-zones {
-    display: grid;
-    grid-template-columns: repeat(5, 190px);
-    grid-template-rows: repeat(2, 284px);
-    gap: 15px;
-    /* This allows the 3D transforms of the cards to be seen relative to the board */
-    transform-style: preserve-3d;
-    perspective: 1200px;
-    margin: auto;
-    
-
-    transform-origin: bottom center;
-    
-    transform: rotateX(65deg) translateY(20px) scale(1.15);
-    transform-style: preserve-3d;
-    
-    /* Keep your existing holographic mat styling */
-    padding: 30px;
-    background: radial-gradient(circle at center, rgba(29, 148, 139, 0.15) 0%, transparent 70%);
-    border: 1px solid rgba(29, 148, 139, 0.2);
-    border-radius: 10px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 
-                0 0 40px rgba(29, 148, 139, 0.1);
-}
-
-/* NEW: The shared plane for all zones */
-.duel-board {
-    display: flex;
-    flex-direction: column;
-    gap: 10px; /* Space between the Monster and Spell/Trap rows */
-    
-    /* THE MECHANIC: By rotating the parent, all child zones skew uniformly */
-    transform: rotateX(55deg); 
-    transform-style: preserve-3d;
-}
-
-.zone-row {
-    display: flex;
-    justify-content: center;
-    gap: 4px; /* The tight gap between adjacent zones seen in image_93d8ab.png */
-}
-
-
-.monster-zone, 
-.spell-trap-zone  {
-    width: 100%;
-    height: 100%;
-    
-    /* The Wireframe Look */
-    border: 2px solid rgba(29, 148, 139, 0.6); 
-    box-shadow: 
-        0 0 10px rgba(29, 148, 139, 0.4),       
-        inset 0 0 15px rgba(29, 148, 139, 0.2); 
-        
-    background: rgba(6, 3, 12, 0.6); 
-    border-radius: 4px;
-    transition: all 0.3s ease;
-}
-
-/* Optional: Make the zone glow brighter when you hover over it */
-.monster-zone:hover, 
-.spell-trap-zone:hover {
-    background: rgba(29, 148, 139, 0.2);
-    box-shadow: 
-        0 0 20px rgba(29, 148, 139, 0.8),
-        inset 0 0 20px rgba(29, 148, 139, 0.5);
-    cursor: pointer;
-}
-#hologram-display {
     position: absolute;
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60%;
-    height: 50%;
-    background: rgba(6, 3, 12, 0.95);
-    border: 2px solid #1D948B;
-    box-shadow: 0 0 30px rgba(29, 148, 139, 0.6);
-    color: white;
-    z-index: 1000;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    border-radius: 10px;
-    font-family: 'Orbitron', sans-serif;
-    
-    /* Animation settings */
-    opacity: 1;
-    transition: opacity 0.5s ease;
-}
 
-.hologram-hidden {
-    opacity: 0 !important;
+    inset: 0;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        #ffffff55 45%,
+        #b2f9ff33 50%,
+        transparent 75%
+    );
+
+    opacity: 0;
+
     pointer-events: none;
+
+    transition: opacity 0.3s;
 }
 
-#return-card-btn {
-    margin-top: auto;
-    padding: 10px;
-    background: #FF3B93; /* Trap-attr magenta */
-    color: white;
-    border: none;
-    font-family: 'Orbitron', sans-serif;
-    cursor: pointer;
+.card:hover::after {
+    opacity: 1;
+}
+
+
+/* =========================================
+   CARD HEADERS AND ATTRIBUTES
+========================================= */
+
+.card-heading {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 4px;
+
+    padding: 3px 4px;
+
+    border: 1px solid #0005;
+
+    font-family: Georgia, serif;
+    font-size: clamp(12px, 1.4vw, 18px);
+    font-weight: bold;
+
     text-transform: uppercase;
 }
 
-/* 3. The Math-Powered Summoned Class */
-.card.summoned {
-    /* Flies the card across the X and Y coordinates calculated by JS */
-    transform: translate(var(--move-x), var(--move-y)) rotateY(180deg) scale(1) !important;
-    z-index: 500 !important;
-    pointer-events: none; /* Prevents clicking while summoned */
-    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+.attribute {
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #ffffff77;
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    box-shadow: 0 1px 3px #0008;
 }
 
-.loading-bar-container {
+.light {
+    background: radial-gradient(
+        circle at 30% 30%,
+        #fff9c0,
+        #b59b35
+    );
+}
+
+.dark {
+    background: radial-gradient(
+        circle at 30% 30%,
+        #bd9cff,
+        #48216f
+    );
+}
+
+.spell-attribute {
+    background: radial-gradient(
+        circle at 30% 30%,
+        #7fe8cd,
+        #146c60
+    );
+}
+
+.trap-attribute {
+    background: radial-gradient(
+        circle at 30% 30%,
+        #ffb2df,
+        #9c286b
+    );
+}
+
+
+/* =========================================
+   CARD LEVELS
+========================================= */
+
+.stars {
+    min-height: 12px;
+
+    color: #a64d00;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    text-align: right;
+
+    line-height: 1.2;
+}
+
+.spell .stars,
+.trap .stars {
+    color: #333;
+
+    font-size: 8px;
+}
+
+
+/* =========================================
+   CARD ARTWORK
+========================================= */
+
+.art {
     width: 100%;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 3px;
-    margin-top: auto; /* Pushes it nicely above the button */
-    margin-bottom: 15px;
+
+    aspect-ratio: 1.2 / 1;
+
+    display: grid;
+    place-items: center;
+
+    background-image:
+        var(--art, none),
+        radial-gradient(
+            circle,
+            #39777d,
+            #101a2c 75%
+        );
+
+    background-size: cover;
+    background-position: center;
+
+    border: 2px solid #302b32;
+
+    color: white;
+
     overflow: hidden;
-    position: relative;
 }
 
-.loading-bar-fill {
-    width: 0%;
-    height: 100%;
-    background: #1D948B; /* Matches your spell card teal glow */
-    box-shadow: 0 0 12px #1D948B;
+
+/* =========================================
+   CARD DESCRIPTIONS
+========================================= */
+
+.description {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    padding: 5px;
+
+    background: #fff3d9;
+
+    color: #171717;
+
+    font-size: clamp(9px, 0.85vw, 11px);
+
+    line-height: 1.25;
 }
 
-/* When the hologram element loses the 'hologram-hidden' class, charge the bar to 100%! */
-#hologram-display:not(.hologram-hidden) .loading-bar-fill {
-    animation: loadProgress 2s forwards ease-in-out;
+.description strong {
+    font-size: 0.9em;
 }
 
-@keyframes loadProgress {
-    0% { width: 0%; }
-    100% { width: 100%; }
+.card-stats {
+    padding-top: 3px;
+
+    border-top: 1px solid #0006;
+
+    font-size: 8px;
+    font-weight: bold;
+
+    text-align: right;
 }
 
-/* The default, hidden state */
-.scroll-card {
-    opacity: 0;
-    transform: translateY(30px); /* Pushes it down slightly */
-    transition: all 0.6s ease-out; /* Controls the speed of the reveal */
-    margin-bottom: 40px; 
+.card-footer {
+    margin-top: auto;
+
+    font-family: monospace;
+    font-size: 8px;
+    font-weight: bold;
+
+    text-align: right;
 }
 
-/* The revealed state */
-.scroll-card.active {
-    opacity: 1;
-    transform: translateY(0); /* Snaps it back into its true position */
+
+/* =========================================
+   SUMMONING ANIMATION
+========================================= */
+
+.flying-card {
+    position: fixed !important;
+
+    z-index: 9999;
+
+    margin: 0 !important;
+
+    pointer-events: none;
+
+    transform-origin: center;
+
+    box-shadow:
+        0 0 30px var(--summon-color, var(--teal));
 }
+
+.summon-pulse {
+    animation: summonPulse 0.7s ease-out;
+}
+
+@keyframes summonPulse {
+
+    0% {
+        box-shadow: 0 0 0 0 var(--summon-color);
+    }
+
+    50% {
+        box-shadow: 0 0 35px 12px var(--summon-color);
+    }
+
+    100% {
+        box-shadow: 0 0 15px 0 var(--summon-color);
+    }
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid var(--line);
+
+    color: var(--muted);
+
+    font-family: monospace;
+    font-size: 10px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   HOLOGRAM
+========================================= */
+
+dialog {
+    --panel-accent: var(--teal);
+
+    width: min(900px, calc(100% - 28px));
+
+    max-height: 86vh;
+    max-height: 86svh;
+
+    padding: 0;
+
+    background: #0c1821;
+
+    border: 1px solid var(--panel-accent);
+    border-radius: 10px;
+
+    color: var(--ink);
+
+    box-shadow: 0 0 40px #62e5d244;
+}
+
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+
+    animation: hologramOpen 0.3s ease-out;
+}
+
+dialog::backdrop {
+    background: #03070bbd;
+
+    backdrop-filter: blur(3px);
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+@keyframes hologramOpen {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =========================================
+   HOLOGRAM HEADER
+========================================= */
+
+.panel-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 18px 22px;
+}
+
+.panel-header h2 {
+    margin: 0;
+
+    font-family: var(--heading-font);
+    font-size: clamp(18px, 3vw, 28px);
+}
+
+.panel-header .eyebrow {
+    color: var(--panel-accent);
+}
+
+.panel-actions {
+    display: flex;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+}
+
+.loading-bar {
+    height: 3px;
+
+    flex-shrink: 0;
+
+    background: var(--panel-accent);
+
+    transform-origin: left;
+}
+
+dialog[open] .loading-bar {
+    animation: charge 0.5s ease-out;
+}
+
+@keyframes charge {
+
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+
+}
+
+
+/* =========================================
+   HOLOGRAM CONTENT
+========================================= */
 
 .hologram-content {
-    flex-grow: 1;
+    min-height: 0;
+
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 15px;
-}
 
-.hologram-content::-webkit-scrollbar {
-    width: 5px;
-}
+    padding: 20px;
 
-.hologram-content::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.4);
-    border-radius: 3px;
-}
+    scrollbar-width: thin;
 
-.hologram-content::-webkit-scrollbar-thumb {
-    background: #1D948B;
-    border-radius: 4px;
+    scrollbar-color:
+        var(--panel-accent)
+        #0c1821;
 }
 
 .scroll-card {
-    background: rgba(255, 255, 255, 0.05);
-    border-left: 3px solid #1D948B; 
-    border-right: 1px solid rgba(29, 148, 139, 0.3);
-    padding: 20px;
-    margin-bottom: 25px;
-
-    /* THE MAGIC: Cuts off the top-right and bottom-left corners at a 15px angle */
-    clip-path: polygon(
-        0 0, 
-        calc(100% - 15px) 0, 
-        100% 15px, 
-        100% 100%, 
-        15px 100%, 
-        0 calc(100% - 15px)
-    );
-
     display: flow-root;
-    opacity: 0;
-    transform: translateX(-40px);
-    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 
-    background-image: linear-gradient(
-        rgba(29, 148, 139, 0.08) 50%, 
-        transparent 50%
-    );
-    background-size: 100% 4px;
-}
+    margin-bottom: 14px;
 
-/* The Revealed State (Triggered by JavaScript) */
-.scroll-card.active {
-    opacity: 1;
-    transform: translateX(0);
-}
+    padding: 18px;
 
-/* Social Links Formatting */
-.social-link {
-    color: inherit;
-    text-decoration: none;
-    display: block;
-    transition: background 0.3s ease;
-}
-.social-link:hover {
-    background: rgba(29, 148, 139, 0.15); /* Lights up when hovered */
-}
+    background: #122630;
 
-.hologram-image {
-    max-width: 200px; /* Keeps the image compact enough for text to fit next to it */
-    height: auto;
-    
-    border: 1px solid rgba(29, 148, 139, 0.4); 
+    border-left: 3px solid var(--panel-accent);
     border-radius: 4px;
-    box-shadow: 0 0 10px rgba(29, 148, 139, 0.2); 
-    
-    float: right; /* Pushes the image to the right edge of the scroll card */
-    margin: 5px 0 15px 15px; /* Adds breathing room: top, right, bottom, left. Crucial so text doesn't touch the border */
+
+    animation: revealCard 0.4s ease-out;
 }
 
-.scroll-card p {
-    margin-bottom: 12px; /* Adds empty space below every paragraph */
-    line-height: 1.5; /* Increases the vertical space between lines of text */
-    font-size: 0.95rem; /* Optional: tweaks the text size slightly for readability */
-}
+@keyframes revealCard {
 
-.scroll-card p:last-child {
-    margin-bottom: 0;
+    from {
+        opacity: 0;
+
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateX(0);
+    }
+
 }
 
 .scroll-card h3 {
-    font-family: 'Orbitron', sans-serif;
-    color: #fff;
-    background: rgba(29, 148, 139, 0.25); /* Translucent teal backing block */
-    padding: 6px 12px;
-    font-size: 1.1rem;
-    text-transform: uppercase;            /* Forces everything to capitalized data strings */
-    letter-spacing: 2px;                  /* Distributes font tracking for a computerized look */
-    border-left: 4px solid #1D948B;
-    display: inline-block;                /* Restricts the background strip only to the text length */
-    margin-bottom: 15px;
+    margin: 0 0 10px;
+
+    color: var(--panel-accent);
+
+    font-family: var(--heading-font);
+    font-size: 16px;
 }
 
-/* 1. The Container: Handles the Centering */
-.monster-zone {
-    /* width and height removed so it inherits the 100% from earlier */
-    position: relative;
-    display: flex;            
-    justify-content: center;  
-    align-items: center;      
-    border: 1px dashed rgba(255, 255, 255, 0.2);
+.scroll-card h4 {
+    margin: 12px 0 4px;
 }
 
-/* 2. The Card: Only styles applied when it is in the zone */
-.monster-zone .card.summoned {
-    position: relative;        /* Crucial: Must be relative, not absolute! */
-    margin: 0;                 /* Reset margins */
-    top: auto;                 /* Clear absolute offsets */
-    left: auto;                /* Clear absolute offsets */
-    box-shadow: 0 0 15px rgba(29, 148, 139, 0.6); /* Keep your glow */
-    transform: none;           /* Ensure no lingering hand-rotations */
+.scroll-card p,
+.scroll-card li {
+    color: #d2e0e5;
+
+    line-height: 1.7;
 }
 
-/* Override hand styles when summoned */
-.card.summoned {
-    position: absolute !important;
-    top: 0;
-    left: 0;
-    margin: 0 !important; /* Remove any flex-margins from the hand */
-    transform: none;      /* Reset potential hover transforms */
-    z-index: 10;
-}
-.card.flipped .card-inner {
-    transform: rotateY(180deg) !important;
+.scroll-card p {
+    margin: 8px 0;
 }
 
-/* Ensure the card keeps its dimensions when moved */
-.monster-zone .card {
-    transition: transform 0.3s ease-out;
+.scroll-card ul {
+    padding-left: 22px;
 }
+
+.hologram-image {
+    max-width: min(150px, 35%);
+    max-height: 180px;
+
+    float: right;
+
+    object-fit: contain;
+
+    margin: 0 0 12px 12px;
+
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   SKILL TAGS AND LINKS
+========================================= */
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin: 12px 0;
+}
+
+.skill-tag {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    background: #193940;
+
+    border: 1px solid #367a7c;
+    border-radius: 4px;
+
+    color: var(--teal);
+
+    font-family: monospace;
+    font-size: 12px;
+}
+
+.project-link {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 8px 12px;
+
+    background: #193940;
+
+    border: 1px solid var(--line);
+    border-radius: 4px;
+
+    text-decoration: none;
+}
+
+.project-link:hover {
+    background: #235d5a;
+
+    border-color: var(--teal);
+}
+
+
+/* =========================================
+   EXTRA DECK GRID
+========================================= */
+
+.extra-deck-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 14px;
+
+    padding: 10px 0;
+}
+
+.skill-card {
+    width: 100%;
+}
+
+.skill-card .card-heading {
+    font-size: 13px;
+}
+
+.skill-art {
+    aspect-ratio: 1.2 / 1;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 15px,
+            #ffffff0d 16px
+        ),
+        radial-gradient(
+            circle,
+            var(--skill-color),
+            #101522 80%
+        );
+
+    border: 2px solid #0008;
+
+    color: white;
+
+    font-family: var(--heading-font);
+    font-size: clamp(20px, 4vw, 38px);
+    font-weight: bold;
+
+    text-shadow: 0 0 15px #ffffff77;
+}
+
+.skill-card .description {
+    min-height: 65px;
+}
+
+
+/* =========================================
+   SHORT LAPTOP SCREENS
+========================================= */
+
+@media (max-height: 800px) and (min-width: 701px) {
+
+    :root {
+        --card-width: clamp(130px, 11.5vw, 155px);
+    }
+
+    .field {
+        padding: 16px 28px;
+
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 4vw, 52px);
+    }
+
+    .status {
+        padding: 12px;
+    }
+
+    .intro {
+        font-size: 14px;
+    }
+
+    .duel-board {
+        grid-template-rows:
+            30px
+            repeat(2, 48px);
+    }
+
+    .art {
+        aspect-ratio: 1.4 / 1;
+    }
+
+}
+
 
 /* =========================================
    MOBILE RESPONSIVENESS
-   ========================================= */
-@media (max-width: 768px) {
-    /* 1. Shrink the cards to fit 5 across a phone screen */
-    .card {
-        width: 80px;
-        height: 110px;
-        border-width: 1px; 
+========================================= */
+
+@media (max-width: 700px) {
+
+    :root {
+        --card-width: min(40vw, 175px);
     }
 
-    /* 2. Shrink the field zones to match the new card size */
-    .monster-zone, .spell-trap-zone {
-        width: 80px;
-        height: 110px;
+    .field {
+        padding: 16px;
+
+        gap: 20px;
     }
 
-    /* 3. Adjust the hand container */
-    .hand {
-        gap: -20px; /* Overlap the cards slightly so they fit cleanly */
-        height: auto; 
-        padding-bottom: 20px;
+    .top {
+        flex-direction: column;
+
+        align-items: flex-start;
     }
 
-    /* 4. Adjust the spacing of the zones */
-    .field-zones {
-        gap: 2px; /* Tighter spacing between zones */
-        padding: 10px 5px;
+    .navigation {
+        width: 100%;
     }
 
-    /* 5. Scale down the text inside the physical cards */
-    .card-title {
-        font-size: 6px; /* Keep it tiny but proportional */
-        margin-top: 2px;
+    .navigation button {
+        flex: 1;
+
+        padding: 7px;
+
+        font-size: 12px;
     }
-    
-    .ygo-description-box {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .status {
+        display: none;
+    }
+
+    .board-perspective {
+        padding: 0;
+    }
+
+    .duel-board {
+        transform: none;
+
+        grid-template-rows:
+            35px
+            repeat(2, 52px);
+
+        gap: 3px;
+    }
+
+    .zone {
+        font-size: 6px;
+
         padding: 2px;
     }
 
-    .ygo-type, .ygo-effect, .ygo-stats {
-        font-size: 4px;
-        line-height: 1.1;
+    .zone-symbol {
+        font-size: 14px;
     }
 
-    /* 6. Ensure the Hologram scales nicely for mobile reading */
+    .zone.occupied::after {
+        font-size: 7px;
+    }
+
+    .hand {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, var(--card-width));
+
+        gap: 16px;
+    }
+
+    .card-heading {
+        font-size: 14px;
+    }
+
+    .description {
+        font-size: 10px;
+    }
+
+    .extra-deck-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .panel-header {
+        padding: 14px;
+
+        flex-wrap: wrap;
+    }
+
     .hologram-content {
-        width: 90%;
-        padding: 15px;
+        padding: 12px;
     }
-    
+
     .scroll-card {
-        font-size: 14px; /* Slightly smaller text for mobile reading */
+        padding: 14px;
     }
+
+    .deck-label,
+    .arena-heading,
+    footer {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
 }
