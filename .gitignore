@@ -1,0 +1,19 @@
+# Private documents
+private/
+documents/private/
+personalSRC/private/
+
+# Resume
+personalSRC/Resume.pdf
+
+# Environment variables
+.env
+.env.local
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
